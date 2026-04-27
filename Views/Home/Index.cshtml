@@ -1,0 +1,36 @@
+﻿@model IEnumerable<TiendaApp1.Models.Producto>
+
+@{ ViewData["Title"] = "Inicio"; }
+
+<h2>Productos Favoritos</h2>
+
+@if (!Model.Any())
+{
+    <p>No hay productos favoritos aún.</p>
+}
+else
+{
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Marca</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var producto in Model)
+            {
+                <tr>
+                    <td>@producto.Nombre</td>
+                    <td>@producto.Categoria</td>
+                    <td>@producto.Precio</td>
+                    <td>@producto.Marca</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Registrar" asp-controller="Producto">Registrar nuevo producto</a>
